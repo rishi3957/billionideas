@@ -1,10 +1,11 @@
 """Serve docs first. Pass a base URL to smoke-test a deployed copy too."""
 import sys
+import os
 from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright
 base=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:7410/'
 with sync_playwright() as py:
- b=py.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ b=py.chromium.launch(executable_path=os.environ.get('CHROMIUM_BINARY'),args=['--no-sandbox'])
  c=b.new_context(viewport={'width':390,'height':844},accept_downloads=True)
  p=c.new_page()
  errors=[]
