@@ -14,6 +14,7 @@ with sync_playwright() as py:
  p.locator('#cards .card').last.wait_for()
  hrefs=p.locator('#cards .card h2 a').evaluate_all('(els)=>els.map(e=>e.href)')
  assert len(hrefs)==len(set(hrefs))==50
+ detail_links=p.get_by_role('link',name='Get details for').evaluate_all('(els)=>els.map(e=>e.href)'); assert set(detail_links)=={u+'#details' for u in hrefs}
  assert p.locator('#cards .revenue strong').count()==50
  p.locator('#find').fill('solarservice')
  assert p.locator('#cards .card:visible').count()==1
@@ -30,6 +31,7 @@ with sync_playwright() as py:
   data=p.locator('#demo-data').evaluate('(x)=>JSON.parse(x.textContent)')
   assert p.locator('#rows tr').count()==2
   assert p.get_by_text('View primary source ↗').count()==1
+  assert p.locator('#details').get_by_role('heading',name='Why they might pay').count()==1
   assert p.locator('#calc').inner_text().endswith('/mo')
   assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),url
   p.locator('#new').click()
@@ -54,7 +56,7 @@ with sync_playwright() as py:
  if errors: raise AssertionError(errors)
  p.goto(urljoin(base,'apps/linen-reconcile/'),wait_until='domcontentloaded')
  assert p.locator('#metric').inner_text()=='1'
- p.locator('#rows button').first.click()
+ p.get_by_role('button',name='Edit Spruce Route').click()
  p.get_by_label('Pieces returned').fill('40')
  assert p.get_by_label('Items unmatched').input_value()=='0'
  p.get_by_role('button',name='Save record').click()
