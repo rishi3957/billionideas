@@ -1,0 +1,965 @@
+[
+  {
+    "id": "11",
+    "name": "CNC Quote Bench",
+    "slug": "cnc-quote-bench",
+    "category": "Manufacturing",
+    "buyer": "Owner-estimators at CNC job shops with 3–20 machines",
+    "pitch": "Turn material, setup, cycle time and outside processing into a repeatable estimate that can be checked against the next repeat order.",
+    "evidence": "Government MSME technology centre IDEMI lists CNC lathe, precision job work and tooling as active tool-room services; this confirms the workflow, not SaaS demand.",
+    "source": "https://idemi.org/services/tool-room",
+    "competitor": "Paperless Parts",
+    "competitorUrl": "https://www.paperlessparts.com/processes/cnc-machining/",
+    "wedge": "Manual rates and revision-aware reruns for smaller shops; don't ask customers to upload CAD or replace accounting.",
+    "channel": "Start at Rajkot machining clusters: show two anonymized past RFQs to a tool dealer or machining trainer.",
+    "price": 3999,
+    "pilotAccounts": 5,
+    "targetAccounts": 251,
+    "fields": [
+      [
+        "name",
+        "RFQ / part and rev",
+        "text"
+      ],
+      [
+        "date",
+        "Quote due",
+        "date"
+      ],
+      [
+        "status",
+        "RFQ stage",
+        "select",
+        "New RFQ|Costed|Quoted|Won|Lost"
+      ],
+      [
+        "quantity",
+        "Quantity",
+        "number"
+      ],
+      [
+        "material",
+        "Material ₹/piece",
+        "number"
+      ],
+      [
+        "setup",
+        "Setup ₹/lot",
+        "number"
+      ],
+      [
+        "cycle",
+        "Cycle min/piece",
+        "number"
+      ],
+      [
+        "rate",
+        "Machine ₹/hour",
+        "number"
+      ],
+      [
+        "outside",
+        "Outside work ₹/piece",
+        "number"
+      ],
+      [
+        "quote",
+        "Quoted ₹/piece",
+        "number"
+      ],
+      [
+        "estimated",
+        "Estimated cost ₹/piece",
+        "number"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Q-112 • Spacer A rev B",
+        "date": "2026-12-12",
+        "status": "Costed",
+        "quantity": 120,
+        "material": 32,
+        "setup": 900,
+        "cycle": 6,
+        "rate": 650,
+        "outside": 8,
+        "quote": 132
+      },
+      {
+        "name": "Q-119 • Collar B rev A",
+        "date": "2026-12-16",
+        "status": "New RFQ",
+        "quantity": 240,
+        "material": 28,
+        "setup": 1200,
+        "cycle": 4,
+        "rate": 600,
+        "outside": 12,
+        "quote": 100
+      }
+    ],
+    "workflow": {
+      "type": "balance",
+      "key": "quantity",
+      "threshold": 0,
+      "label": "Total quoted pieces",
+      "summary": "sum",
+      "includeClosed": true,
+      "calculate": {
+        "field": "estimated",
+        "kind": "machining",
+        "keys": [
+          "quantity",
+          "material",
+          "setup",
+          "cycle",
+          "rate",
+          "outside"
+        ]
+      }
+    }
+  },
+  {
+    "id": "12",
+    "name": "Gauge Due Desk",
+    "slug": "gauge-due-desk",
+    "category": "Manufacturing",
+    "buyer": "Independent Indian calibration providers managing customer instrument reminders",
+    "pitch": "See which gauge is due, who owns it, and which certificate belongs to the latest service.",
+    "evidence": "NABL's laboratory quality-manual guide describes calibration labels with instrument ID, calibration date and due date; it is addressed to testing/calibration labs, not a general factory mandate.",
+    "source": "https://www.nabl-india.org/nabl/file_download1.php?filename=202601050400-NABL-160A-doc.pdf",
+    "competitor": "GAGEtrak",
+    "competitorUrl": "https://gagetrak.com/features/",
+    "wedge": "Sell a reminder and certificate index to local calibration providers, not a laboratory information system. The app does not issue calibration certificates.",
+    "channel": "Ask calibration labs around Pune or Faridabad to try one small customer's instrument register.",
+    "price": 3999,
+    "pilotAccounts": 5,
+    "targetAccounts": 251,
+    "fields": [
+      [
+        "name",
+        "Instrument / asset ID",
+        "text"
+      ],
+      [
+        "date",
+        "Next due",
+        "date"
+      ],
+      [
+        "status",
+        "Service stage",
+        "select",
+        "In service|Due|At lab|Certificate received"
+      ],
+      [
+        "customer",
+        "Customer / location",
+        "text"
+      ],
+      [
+        "last",
+        "Last calibration",
+        "date"
+      ],
+      [
+        "certificate",
+        "Certificate reference",
+        "text"
+      ],
+      [
+        "custodian",
+        "Lab / custodian",
+        "text"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Vernier C-041",
+        "date": "2026-12-04",
+        "status": "Due",
+        "customer": "Demo Axle Pune",
+        "last": "2025-12-04",
+        "certificate": "CAL-1842",
+        "custodian": "Line A QA"
+      },
+      {
+        "name": "Torque wrench T-006",
+        "date": "2026-12-20",
+        "status": "At lab",
+        "customer": "Demo Toolworks Pune",
+        "last": "2025-12-20",
+        "certificate": "CAL-2015",
+        "custodian": "Demo Gauge Lab"
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Calibration due / overdue",
+      "terminal": [
+        "Certificate received"
+      ]
+    }
+  },
+  {
+    "id": "13",
+    "name": "Jobwork Return Ledger",
+    "slug": "jobwork-return-ledger",
+    "category": "Manufacturing",
+    "buyer": "Manufacturers sending parts for plating, heat treatment or finishing",
+    "pitch": "Reconcile material sent, returned, rejected and still with a processor against the existing challan number.",
+    "evidence": "CBIC has dedicated guidance on job-work transactions and references challan-based movements; use this as an internal tracker, not a filing or compliance tool.",
+    "source": "https://gstcouncil.gov.in/node/4751",
+    "competitor": "ERPNext India Compliance",
+    "competitorUrl": "https://docs.indiacompliance.app/blog/posts/post5",
+    "wedge": "Works alongside Tally or the existing ERP; focus on part-return reconciliation and aging rather than auto-filing.",
+    "channel": "Start with plating and coating vendor referrals in Faridabad or Pune; run a 10-challan reconciliation trial.",
+    "price": 4999,
+    "pilotAccounts": 5,
+    "targetAccounts": 201,
+    "fields": [
+      [
+        "name",
+        "Challan / part",
+        "text"
+      ],
+      [
+        "date",
+        "Expected return",
+        "date"
+      ],
+      [
+        "status",
+        "Return stage",
+        "select",
+        "Sent|Part returned|Reconciled|Needs review"
+      ],
+      [
+        "jobworker",
+        "Job worker",
+        "text"
+      ],
+      [
+        "process",
+        "Process",
+        "text"
+      ],
+      [
+        "dispatched",
+        "Units dispatched",
+        "number"
+      ],
+      [
+        "returned",
+        "Units returned (all outcomes)",
+        "number"
+      ],
+      [
+        "rejected",
+        "Units rejected",
+        "number"
+      ],
+      [
+        "pending",
+        "Units pending",
+        "number"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "JW-017 • Bracket R2",
+        "date": "2026-12-02",
+        "status": "Part returned",
+        "jobworker": "Demo Zinc",
+        "process": "Plating",
+        "dispatched": 500,
+        "returned": 320,
+        "rejected": 10,
+        "pending": 170
+      },
+      {
+        "name": "JW-021 • Hub P3",
+        "date": "2026-12-14",
+        "status": "Sent",
+        "jobworker": "Demo Heat Treatment",
+        "process": "Heat treating",
+        "dispatched": 180,
+        "returned": 0,
+        "rejected": 0,
+        "pending": 180
+      }
+    ],
+    "workflow": {
+      "type": "balance",
+      "key": "pending",
+      "threshold": 0,
+      "label": "Units still at job worker",
+      "summary": "sum",
+      "derive": {
+        "subtract": [
+          "dispatched",
+          "returned"
+        ]
+      }
+    }
+  },
+  {
+    "id": "14",
+    "name": "Loom Stop Log",
+    "slug": "loom-stop-log",
+    "category": "Manufacturing",
+    "buyer": "Powerloom shed supervisors with several looms across shifts",
+    "pitch": "Record stoppage minutes, cause and return to service to expose chronic repeat breakdowns.",
+    "evidence": "The Office of the Textile Commissioner explicitly lists loom tuning, maintenance, repairs and servicing among powerloom support functions.",
+    "source": "https://txcindia.gov.in/html/function%20txc.htm",
+    "competitor": "Fiix CMMS",
+    "competitorUrl": "https://fiixsoftware.com/cmms/pricing/",
+    "wedge": "Phone-first reason codes that can start without sensors or a maintenance-system rollout. Fiix offers a free tier, so ease of shift adoption has to win.",
+    "channel": "Go through loom service mechanics around Ichalkaranji, Bhiwandi or Surat. Compare repeat stops across two weeks.",
+    "price": 2499,
+    "pilotAccounts": 5,
+    "targetAccounts": 401,
+    "fields": [
+      [
+        "name",
+        "Loom / incident",
+        "text"
+      ],
+      [
+        "date",
+        "Shift date",
+        "date"
+      ],
+      [
+        "status",
+        "Maintenance stage",
+        "select",
+        "Stopped|Mechanic assigned|Restart tested|Closed"
+      ],
+      [
+        "shift",
+        "Shift",
+        "select",
+        "Morning|Evening|Night"
+      ],
+      [
+        "reason",
+        "Stop reason",
+        "select",
+        "Warp break|Weft break|Drive|Electrical|Other"
+      ],
+      [
+        "minutes",
+        "Downtime minutes",
+        "number"
+      ],
+      [
+        "technician",
+        "Follow-up technician",
+        "text"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "L-14 • warp tension",
+        "date": "2026-12-05",
+        "status": "Mechanic assigned",
+        "shift": "Morning",
+        "reason": "Warp break",
+        "minutes": 47,
+        "technician": "Demo mechanic A"
+      },
+      {
+        "name": "L-22 • drive alarm",
+        "date": "2026-12-06",
+        "status": "Restart tested",
+        "shift": "Evening",
+        "reason": "Drive",
+        "minutes": 26,
+        "technician": "Demo mechanic B"
+      }
+    ],
+    "workflow": {
+      "type": "balance",
+      "key": "minutes",
+      "threshold": 0,
+      "label": "Downtime logged (minutes)",
+      "summary": "sum",
+      "includeClosed": true
+    }
+  },
+  {
+    "id": "15",
+    "name": "Shade Lot Gate",
+    "slug": "shade-lot-gate",
+    "category": "Manufacturing",
+    "buyer": "Tiruppur or Surat garment units checking fabric from outside dyehouses",
+    "pitch": "Record a roll's dye lot, shade group and hold or release decision before it reaches cutting.",
+    "evidence": "Tiruppur Exporters’ Association describes stages such as dyeing, fabric printing and garmenting as commonly handled by independent units. Datacolor's product documents shade sorting—evidence of the workflow, not of a software gap.",
+    "source": "https://www.tea-india.org/about-tea",
+    "competitor": "Datacolor Match Textile",
+    "competitorUrl": "https://www.datacolor.com/business-solutions/product/datacolor-match-textile/",
+    "wedge": "Track release and roll group without asking customers to buy a color instrument or replace shade measurement. Optional manually entered readings are not measurements by the app.",
+    "channel": "Ask fabric inspection or job-dyeing contacts to test one fabric receipt with two shade groups.",
+    "price": 3499,
+    "pilotAccounts": 5,
+    "targetAccounts": 286,
+    "fields": [
+      [
+        "name",
+        "Fabric roll / shade lot",
+        "text"
+      ],
+      [
+        "date",
+        "Cutting planned",
+        "date"
+      ],
+      [
+        "status",
+        "Release stage",
+        "select",
+        "Pending check|Hold|Released|Sent back"
+      ],
+      [
+        "dyehouse",
+        "Dyehouse",
+        "text"
+      ],
+      [
+        "shade",
+        "Buyer shade group",
+        "text"
+      ],
+      [
+        "delta",
+        "Buyer ΔE reading",
+        "number"
+      ],
+      [
+        "length",
+        "Roll length (m)",
+        "number"
+      ],
+      [
+        "observation",
+        "QC observation",
+        "text"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "RL-302 • Navy lot B",
+        "date": "2026-12-11",
+        "status": "Hold",
+        "dyehouse": "Demo Knit Dye",
+        "shade": "NB-02",
+        "delta": 1.4,
+        "length": 112,
+        "observation": "Recheck under approved illuminant"
+      },
+      {
+        "name": "RL-318 • Slate lot A",
+        "date": "2026-12-12",
+        "status": "Released",
+        "dyehouse": "Demo Shade Mill",
+        "shade": "SL-01",
+        "delta": 0.6,
+        "length": 95,
+        "observation": "Approved against buyer swatch"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "delta",
+      "threshold": 1,
+      "label": "Readings above demo ΔE cutoff"
+    }
+  },
+  {
+    "id": "16",
+    "name": "Bundle Baton",
+    "slug": "bundle-baton",
+    "category": "Manufacturing",
+    "buyer": "Small garment unit supervisors handing off cut bundles between production stations",
+    "pitch": "Find missing or blocked cut bundles before packing and record units short by stage.",
+    "evidence": "The Ministry of Textiles identifies Tiruppur among leading garment/textile exporting districts. Coats documents line-level planning in apparel factories, confirming competing supply rather than exclusivity.",
+    "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2297513&lang=1&reg=1",
+    "competitor": "Coats Digital FastReactPlan",
+    "competitorUrl": "https://www.coatsdigital.com/en/manufacturer/fastreactplan/",
+    "wedge": "Focus on a short bundle handoff ledger for one subcontracted line instead of full production planning. Phone entry works with printed IDs, no RFID needed.",
+    "channel": "Pilot with job-stitching units through a Tiruppur or Ludhiana garment supplier; track one 100-bundle order.",
+    "price": 3499,
+    "pilotAccounts": 5,
+    "targetAccounts": 286,
+    "fields": [
+      [
+        "name",
+        "Bundle / style",
+        "text"
+      ],
+      [
+        "date",
+        "Line handoff due",
+        "date"
+      ],
+      [
+        "status",
+        "Handoff stage",
+        "select",
+        "Cut|Stitching|QC|Ready to pack|On hold"
+      ],
+      [
+        "colorSize",
+        "Color / size",
+        "text"
+      ],
+      [
+        "station",
+        "Station",
+        "text"
+      ],
+      [
+        "cut",
+        "Cut quantity",
+        "number"
+      ],
+      [
+        "accepted",
+        "Accepted quantity",
+        "number"
+      ],
+      [
+        "shortage",
+        "Shortage quantity",
+        "number"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "B-031 • Polo 9",
+        "date": "2026-12-09",
+        "status": "QC",
+        "colorSize": "Ink / M",
+        "station": "Line 2",
+        "cut": 60,
+        "accepted": 57,
+        "shortage": 3
+      },
+      {
+        "name": "B-032 • Polo 9",
+        "date": "2026-12-10",
+        "status": "Stitching",
+        "colorSize": "Ink / L",
+        "station": "Line 2",
+        "cut": 50,
+        "accepted": 50,
+        "shortage": 0
+      }
+    ],
+    "workflow": {
+      "type": "balance",
+      "key": "shortage",
+      "threshold": 0,
+      "label": "Pieces short across bundles",
+      "summary": "sum",
+      "derive": {
+        "subtract": [
+          "cut",
+          "accepted"
+        ]
+      }
+    }
+  },
+  {
+    "id": "17",
+    "name": "Print Proof Lock",
+    "slug": "print-proof-lock",
+    "category": "Manufacturing",
+    "buyer": "Short-run label, flexo and commercial printers",
+    "pitch": "Keep each approved artwork revision and confirmation reference attached to the right print run.",
+    "evidence": "AIFMP represents the Indian print industry and lists local affiliated associations; this is a reachable buyer channel, not the size of the label-printer niche.",
+    "source": "https://aifmp.org/affiliated-associations/",
+    "competitor": "Esko WebCenter",
+    "competitorUrl": "https://www.esko.com/en/products/webcenter",
+    "wedge": "Indian small-printer approval register on top of WhatsApp or email. No artwork upload or electronic-signature claims in the demo.",
+    "channel": "Show job-version mistakes to one local printers association and test with three shops handling frequent revisions.",
+    "price": 3499,
+    "pilotAccounts": 5,
+    "targetAccounts": 286,
+    "fields": [
+      [
+        "name",
+        "Job / artwork revision",
+        "text"
+      ],
+      [
+        "date",
+        "Approval due",
+        "date"
+      ],
+      [
+        "status",
+        "Proof stage",
+        "select",
+        "Proof sent|Changes requested|Approved|Released to print"
+      ],
+      [
+        "customer",
+        "Customer code",
+        "text"
+      ],
+      [
+        "artwork",
+        "Artwork filename",
+        "text"
+      ],
+      [
+        "approval",
+        "Approval evidence reference",
+        "text"
+      ],
+      [
+        "quantity",
+        "Print quantity",
+        "number"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "PJ-071 • Label rev 03",
+        "date": "2026-12-03",
+        "status": "Changes requested",
+        "customer": "Demo Pantry",
+        "artwork": "PJ071-R03.pdf",
+        "approval": "Awaiting approved copy",
+        "quantity": 5000
+      },
+      {
+        "name": "PJ-073 • Insert rev 02",
+        "date": "2026-12-12",
+        "status": "Approved",
+        "customer": "Demo Soaps",
+        "artwork": "PJ073-R02.pdf",
+        "approval": "Demo email REF-071",
+        "quantity": 2500
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Proof decisions due",
+      "terminal": [
+        "Released to print"
+      ]
+    }
+  },
+  {
+    "id": "18",
+    "name": "Corrugated Quote Bench",
+    "slug": "corrugated-quote-bench",
+    "category": "Manufacturing",
+    "buyer": "Independent corrugated box converters with frequent re-quotes",
+    "pitch": "Compare what changes when paper rates and conversion costs move, then capture a margin-checked quote.",
+    "evidence": "FCBM, India's corrugated industry association, represents about 3,000 corrugated box manufacturers; that is an association-reported count, not a software buying estimate.",
+    "source": "https://fcbm.org/about-us/welcome-to-fcbm/",
+    "competitor": "KraftOS",
+    "competitorUrl": "https://www.kraftos.in/",
+    "wedge": "Price-check a repeat, known-spec box with shop-supplied blank size and board weight. Compete on a low-cost standalone workbench, not paper-planning depth.",
+    "channel": "Pilot at one FCBM regional chapter; compare one invoice and one paper-rate change with each shop before pitching.",
+    "price": 4999,
+    "pilotAccounts": 5,
+    "targetAccounts": 201,
+    "fields": [
+      [
+        "name",
+        "Quote / box style",
+        "text"
+      ],
+      [
+        "date",
+        "Quote expires",
+        "date"
+      ],
+      [
+        "status",
+        "Quote stage",
+        "select",
+        "Draft|Margin check|Quoted|Accepted"
+      ],
+      [
+        "grade",
+        "Flute / board grade",
+        "text"
+      ],
+      [
+        "dimensions",
+        "Blank dimensions (mm)",
+        "text"
+      ],
+      [
+        "weight",
+        "Finished board kg/box",
+        "number"
+      ],
+      [
+        "paper",
+        "Paper ₹/kg",
+        "number"
+      ],
+      [
+        "conversion",
+        "Conversion ₹/box",
+        "number"
+      ],
+      [
+        "cost",
+        "Estimated ₹/box",
+        "number"
+      ],
+      [
+        "sell",
+        "Sell ₹/box",
+        "number"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "BQ-201 • 5-ply RSC",
+        "date": "2026-12-10",
+        "status": "Margin check",
+        "grade": "BC flute",
+        "dimensions": "980 x 460",
+        "weight": 0.42,
+        "paper": 48,
+        "conversion": 4.2,
+        "cost": 24.36,
+        "sell": 30
+      },
+      {
+        "name": "BQ-205 • 3-ply RSC",
+        "date": "2026-12-14",
+        "status": "Quoted",
+        "grade": "B flute",
+        "dimensions": "780 x 390",
+        "weight": 0.25,
+        "paper": 44,
+        "conversion": 3.5,
+        "cost": 14.5,
+        "sell": 18
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "cost",
+      "threshold": 22,
+      "label": "Jobs above demo ₹22 box cost",
+      "calculate": {
+        "field": "cost",
+        "kind": "board",
+        "keys": [
+          "weight",
+          "paper",
+          "conversion"
+        ]
+      }
+    }
+  },
+  {
+    "id": "19",
+    "name": "First Piece Gate",
+    "slug": "first-piece-gate",
+    "category": "Manufacturing",
+    "buyer": "CNC, stamping and molding shops that release runs after setup checks",
+    "pitch": "Record a first-piece dimensional reading against drawing revision and tolerance before releasing that station.",
+    "evidence": "AIAG's PPAP manual describes consistent conformance to engineering design and specifications for production-part approval. A first-piece log routine is not itself a PPAP submission.",
+    "source": "https://www.aiag.org/training-and-resources/manuals/details/PPAP-4",
+    "competitor": "Ideagen Quality Control",
+    "competitorUrl": "https://www.ideagen.com/products/ideagen-quality-control",
+    "wedge": "Start with handwritten setup checks for a single customer and collect measurement evidence. Not automatic actuation, certification, or a full quality system.",
+    "channel": "Approach Tier-2 auto suppliers via one setup/QA consultant in Chakan or Manesar and compare revision errors.",
+    "price": 4499,
+    "pilotAccounts": 5,
+    "targetAccounts": 223,
+    "fields": [
+      [
+        "name",
+        "Part / run ID",
+        "text"
+      ],
+      [
+        "date",
+        "First-piece check due",
+        "date"
+      ],
+      [
+        "status",
+        "Release stage",
+        "select",
+        "Awaiting measurement|Hold|Quality released|Setup repeated"
+      ],
+      [
+        "revision",
+        "Drawing revision",
+        "text"
+      ],
+      [
+        "feature",
+        "Feature / station",
+        "text"
+      ],
+      [
+        "nominal",
+        "Nominal mm",
+        "number"
+      ],
+      [
+        "measured",
+        "Measured mm",
+        "number"
+      ],
+      [
+        "deviation",
+        "Absolute deviation mm",
+        "number"
+      ],
+      [
+        "reviewer",
+        "Reviewer reference",
+        "text"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "FP-103 • Clamp",
+        "date": "2026-12-06",
+        "status": "Hold",
+        "revision": "C",
+        "feature": "16mm bore / mill 2",
+        "nominal": 16,
+        "measured": 16.16,
+        "deviation": 0.16,
+        "reviewer": "Demo QA pending"
+      },
+      {
+        "name": "FP-107 • Clevis",
+        "date": "2026-12-09",
+        "status": "Quality released",
+        "revision": "A",
+        "feature": "12mm pin / lathe 1",
+        "nominal": 12,
+        "measured": 12.04,
+        "deviation": 0.04,
+        "reviewer": "Demo QA ticket 99"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "deviation",
+      "threshold": 0.1,
+      "label": "Sample readings > 0.10 mm deviation",
+      "derive": {
+        "subtract": [
+          "measured",
+          "nominal"
+        ],
+        "absolute": true
+      },
+      "terminal": [
+        "Quality released"
+      ]
+    }
+  },
+  {
+    "id": "20",
+    "name": "Repeat Defect Desk",
+    "slug": "repeat-defect-desk",
+    "category": "Manufacturing",
+    "buyer": "Small factories tracking returns, rejects and buyer complaints across repeat batches",
+    "pitch": "Connect recurring defects to containment, responsible owner and verification of the fix.",
+    "evidence": "The Ministry of MSME's ZED program explicitly promotes defect reduction and process improvement at manufacturing MSMEs; it does not prove purchase intent for this tool.",
+    "source": "https://zed.msme.gov.in/faqs",
+    "competitor": "MasterControl CAPA",
+    "competitorUrl": "https://www.mastercontrol.com/quality/capa-software/request/",
+    "wedge": "Ship one corrective-action register a quality lead can use without deploying a whole QMS. No claim of certification or electronic signatures.",
+    "channel": "Ask a quality consultant to pilot one recurring return or rejection case in a local industrial cluster.",
+    "price": 4499,
+    "pilotAccounts": 5,
+    "targetAccounts": 223,
+    "fields": [
+      [
+        "name",
+        "Issue / lot ID",
+        "text"
+      ],
+      [
+        "date",
+        "Follow-up due",
+        "date"
+      ],
+      [
+        "status",
+        "Action stage",
+        "select",
+        "Logged|Containment|Fix in progress|Verifying effectiveness|Closed"
+      ],
+      [
+        "code",
+        "Defect code",
+        "text"
+      ],
+      [
+        "affected",
+        "Affected units",
+        "number"
+      ],
+      [
+        "repeat",
+        "Reported instances",
+        "number"
+      ],
+      [
+        "action",
+        "Containment action",
+        "text"
+      ],
+      [
+        "owner",
+        "Action owner reference",
+        "text"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "D-054 • Turned pin lot 8",
+        "date": "2026-12-05",
+        "status": "Containment",
+        "code": "OVERSIZE-02",
+        "affected": 70,
+        "repeat": 4,
+        "action": "Quarantine remaining lot",
+        "owner": "Demo QA A"
+      },
+      {
+        "name": "D-065 • Packing lot 4",
+        "date": "2026-12-12",
+        "status": "Verifying effectiveness",
+        "code": "WRONG-LABEL",
+        "affected": 20,
+        "repeat": 2,
+        "action": "Check replacement labels",
+        "owner": "Demo QA B"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "repeat",
+      "threshold": 2,
+      "label": "Issues reported over twice"
+    }
+  }
+]

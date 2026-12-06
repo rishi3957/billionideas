@@ -1,0 +1,780 @@
+[
+  {
+    "id": "31",
+    "name": "POD to Pay",
+    "slug": "pod-to-pay",
+    "category": "Commerce",
+    "buyer": "Small transporters and freight brokers",
+    "pitch": "Find delivered loads whose proof still blocks billing.",
+    "evidence": "NIC E-Way Bill FAQ says freight charged by the transporter is not part of the e-way bill. Billing proof is a separate workflow.",
+    "source": "https://docs.ewaybillgst.gov.in/html/faq.html",
+    "competitor": "SuperProcure sells a proof-of-delivery product for smaller operators too.",
+    "competitorUrl": "https://www.superprocure.com/pricing/proof-of-delivery/",
+    "wedge": "Start with paper lorry receipts and missing signature follow-ups, not GPS or ERP.",
+    "channel": "Offer a 20-load audit in one industrial cluster.",
+    "price": 3499,
+    "pilotAccounts": 5,
+    "targetAccounts": 286,
+    "fields": [
+      [
+        "name",
+        "Consignee and lane",
+        "text"
+      ],
+      [
+        "value1",
+        "Lorry receipt",
+        "text"
+      ],
+      [
+        "value2",
+        "Freight value ₹",
+        "number"
+      ],
+      [
+        "value3",
+        "Proof gap",
+        "text"
+      ],
+      [
+        "date",
+        "Proof follow-up due",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Proof missing|Proof received|Invoice raised|Paid"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Demo Pressworks / Surat–Pune",
+        "value1": "LR-241",
+        "value2": 23800.0,
+        "value3": "Signed receiver copy missing",
+        "date": "2026-12-02",
+        "status": "Proof missing"
+      },
+      {
+        "name": "Demo Tileworks / Morbi–Indore",
+        "value1": "LR-257",
+        "value2": 19200.0,
+        "value3": "Receiver stamp logged",
+        "date": "2026-12-20",
+        "status": "Proof received"
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Proof follow-ups due",
+      "terminal": [
+        "Proof received",
+        "Invoice raised"
+      ]
+    }
+  },
+  {
+    "id": "32",
+    "name": "Free Day Guard",
+    "slug": "free-day-guard",
+    "category": "Commerce",
+    "buyer": "Independent customs brokers",
+    "pitch": "Track verified container free-day deadlines without calculating binding tariffs.",
+    "evidence": "OOCL publishes India free-time and demurrage/detention schedules reflecting shipment-specific terms.",
+    "source": "https://www.oocl.com/india/eng/localinformation/ddfreetime/Pages/default.aspx",
+    "competitor": "GoFreight offers demurrage and detention reminders.",
+    "competitorUrl": "https://gofreight.com/knowledge/demurrage-detention-reminder-feature-in-gofreight-gofreight-help-center",
+    "wedge": "A manual reminder queue for brokers who do not want a forwarding suite or scraped tariffs.",
+    "channel": "Review ten shipments with a broker near Mundra or Nhava Sheva.",
+    "price": 4999,
+    "pilotAccounts": 5,
+    "targetAccounts": 201,
+    "fields": [
+      [
+        "name",
+        "Container alias",
+        "text"
+      ],
+      [
+        "value1",
+        "Carrier and terminal",
+        "text"
+      ],
+      [
+        "value2",
+        "Estimated daily exposure ₹",
+        "number"
+      ],
+      [
+        "value3",
+        "Confirmation ref",
+        "text"
+      ],
+      [
+        "date",
+        "Verified last free day",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Confirm deadline|Awaiting pickup|Awaiting empty return|Returned"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Demo IND-0041",
+        "value1": "Demo Ocean / Mundra",
+        "value2": 4500.0,
+        "value3": "Booking note 8",
+        "date": "2026-12-02",
+        "status": "Awaiting empty return"
+      },
+      {
+        "name": "Demo IND-0052",
+        "value1": "Demo Ocean / Nhava Sheva",
+        "value2": 3000.0,
+        "value3": "Arrival advice 11",
+        "date": "2026-12-20",
+        "status": "Awaiting pickup"
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Confirmed last free day reached",
+      "terminal": []
+    }
+  },
+  {
+    "id": "33",
+    "name": "Batch Credit Desk",
+    "slug": "batch-credit-desk",
+    "category": "Commerce",
+    "buyer": "Independent pharma stockists",
+    "pitch": "Follow time-expired batch returns through to supplier credit note.",
+    "evidence": "CBIC Circular 72/46/2018 addresses supply-chain return of time-expired medicines. This tool is not tax or treatment guidance.",
+    "source": "https://gstcouncil.gov.in/node/4788",
+    "competitor": "Marg ERP Pharma includes expiry returns and claims.",
+    "competitorUrl": "https://margcompusoft.com/pharma-distribution-software.html",
+    "wedge": "Track outstanding supplier credits beside existing billing rather than migrating stock.",
+    "channel": "Review overdue return credits with wholesalers in one local market.",
+    "price": 3499,
+    "pilotAccounts": 5,
+    "targetAccounts": 286,
+    "fields": [
+      [
+        "name",
+        "Supplier and return",
+        "text"
+      ],
+      [
+        "value1",
+        "Batch ref",
+        "text"
+      ],
+      [
+        "value2",
+        "Receipt or credit ref",
+        "text"
+      ],
+      [
+        "value3",
+        "Uncredited value ₹",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Prepare return|Sent|Receipt confirmed|Part credited|Credited"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Demo Pharma A / RT-007",
+        "value1": "BT-441",
+        "value2": "Depot receipt 21",
+        "value3": 12800.0,
+        "date": "2026-12-02",
+        "status": "Receipt confirmed"
+      },
+      {
+        "name": "Demo Pharma B / RT-014",
+        "value1": "BT-171",
+        "value2": "Credit note matched",
+        "value3": 0.0,
+        "date": "2026-12-20",
+        "status": "Credited"
+      }
+    ],
+    "workflow": {
+      "type": "balance",
+      "key": "value3",
+      "threshold": 0,
+      "label": "Return claims with uncredited money",
+      "terminal": [
+        "Credited"
+      ]
+    }
+  },
+  {
+    "id": "34",
+    "name": "SchemeSettle",
+    "slug": "schemesettle",
+    "category": "Commerce",
+    "buyer": "Multi-brand FMCG distributors",
+    "pitch": "Find promotions the distributor has not yet been reimbursed for.",
+    "evidence": "AICPDF’s published terms show a distributor/company commercial workflow. They don't validate a standalone tool.",
+    "source": "https://aicpdf.com/wp-content/uploads/2025/05/AICPDF-Distributor-Terms-of-Engagement-Agreement.pdf",
+    "competitor": "Bizom sells distributor claims management.",
+    "competitorUrl": "https://bizom.com/blog/benefits-of-bizom-distributor-claims-management/",
+    "wedge": "Distributor-owned register across principals alongside existing accounting.",
+    "channel": "Trial three principals through a distributor association contact.",
+    "price": 4499,
+    "pilotAccounts": 5,
+    "targetAccounts": 223,
+    "fields": [
+      [
+        "name",
+        "Brand and scheme",
+        "text"
+      ],
+      [
+        "value1",
+        "Period",
+        "text"
+      ],
+      [
+        "value2",
+        "Short-pay reason",
+        "text"
+      ],
+      [
+        "value3",
+        "Outstanding amount ₹",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Draft|Submitted|Disputed|Part settled|Settled"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Demo Foods / NOV-5-PLUS-1",
+        "value1": "November East Beat",
+        "value2": "Two invoices excluded",
+        "value3": 16400.0,
+        "date": "2026-12-02",
+        "status": "Disputed"
+      },
+      {
+        "name": "Demo Homecare / DISPLAY",
+        "value1": "December North Beat",
+        "value2": "Awaiting supplier",
+        "value3": 8300.0,
+        "date": "2026-12-20",
+        "status": "Submitted"
+      }
+    ],
+    "workflow": {
+      "type": "balance",
+      "key": "value3",
+      "threshold": 0,
+      "label": "Unsettled claims",
+      "terminal": []
+    }
+  },
+  {
+    "id": "35",
+    "name": "Invoice Resolve",
+    "slug": "invoice-resolve",
+    "category": "Commerce",
+    "buyer": "Small B2B suppliers",
+    "pitch": "Track the specific evidence blocking each overdue invoice.",
+    "evidence": "Parliament reported 47,587 SAMADHAAN applications in FY2024–25. Cases aren't unique firms or software demand.",
+    "source": "https://sansad.in/getFile/annex/270/AU4088_cZ4FIy.pdf?source=pqars",
+    "competitor": "CredFlow offers payment reminders.",
+    "competitorUrl": "https://credflow.freshdesk.com/support/solutions/articles/82000552120-payment-reminders",
+    "wedge": "Capture acceptance proof and blockers rather than automate messages, payments or legal filing.",
+    "channel": "Trial two supplier accounts via one local bookkeeper.",
+    "price": 2999,
+    "pilotAccounts": 5,
+    "targetAccounts": 334,
+    "fields": [
+      [
+        "name",
+        "Buyer and invoice",
+        "text"
+      ],
+      [
+        "value1",
+        "Payment blocker",
+        "text"
+      ],
+      [
+        "value2",
+        "Acceptance ref",
+        "text"
+      ],
+      [
+        "value3",
+        "Outstanding amount ₹",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Awaiting acceptance|Query open|Promise agreed|Paid"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Demo Castings / INV-315",
+        "value1": "Missing buyer GRN",
+        "value2": "Delivery slip 218",
+        "value3": 58200.0,
+        "date": "2026-12-02",
+        "status": "Query open"
+      },
+      {
+        "name": "Demo Panels / INV-361",
+        "value1": "Next payment run",
+        "value2": "Acceptance 14",
+        "value3": 37600.0,
+        "date": "2026-12-20",
+        "status": "Promise agreed"
+      }
+    ],
+    "workflow": {
+      "type": "balance",
+      "key": "value3",
+      "threshold": 0,
+      "label": "Invoices with outstanding balance",
+      "terminal": []
+    }
+  },
+  {
+    "id": "36",
+    "name": "ReturnProof",
+    "slug": "returnproof",
+    "category": "Commerce",
+    "buyer": "Marketplace sellers shipping higher-value goods",
+    "pitch": "Track return evidence and seller-verified claim dates.",
+    "evidence": "Amazon India's seller guide documents evidence for eligible Easy Ship SAFE-T claims. Not every return qualifies.",
+    "source": "https://sell.amazon.in/seller-blog/here-is-how-easy-ship-sellers-can-file-safe-t-claims",
+    "competitor": "O2M supports marketplace order claims.",
+    "competitorUrl": "https://www.o2m.in/help-center/orders/claims",
+    "wedge": "Start with an evidence-reference queue across marketplaces, not submitting claims.",
+    "channel": "Time the evidence-gathering step with local fulfilment teams.",
+    "price": 2999,
+    "pilotAccounts": 5,
+    "targetAccounts": 334,
+    "fields": [
+      [
+        "name",
+        "Order alias",
+        "text"
+      ],
+      [
+        "value1",
+        "Return issue",
+        "text"
+      ],
+      [
+        "value2",
+        "Potential dispute ₹",
+        "number"
+      ],
+      [
+        "value3",
+        "Evidence gap",
+        "text"
+      ],
+      [
+        "date",
+        "Seller-verified action due",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Inspect|Gather evidence|Ready to file|Filed|Resolved"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Demo MKT-31",
+        "value1": "Missing accessory",
+        "value2": 2100.0,
+        "value3": "Packing sheet pending",
+        "date": "2026-12-02",
+        "status": "Gather evidence"
+      },
+      {
+        "name": "Demo MKT-87",
+        "value1": "Wrong item",
+        "value2": 7990.0,
+        "value3": "Receiving note checked",
+        "date": "2026-12-20",
+        "status": "Ready to file"
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Return cases due for follow-up",
+      "terminal": [
+        "Filed"
+      ]
+    },
+    "feedback": "An Amazon India seller described getting a different item back and an Amazon representative discussed the required evidence. One seller report does not indicate frequency or eligibility.",
+    "feedbackUrl": "https://sellercentral.amazon.in/seller-forums/discussions/t/25aa550d-44b6-4a1d-816d-4d6a1b7ddf80"
+  },
+  {
+    "id": "37",
+    "name": "CrateBack",
+    "slug": "crateback",
+    "category": "Commerce",
+    "buyer": "Produce wholesalers with reusable crates",
+    "pitch": "See who still owes crates before the next delivery route.",
+    "evidence": "The National Horticulture Board warehouse manual identifies plastic crates as a produce packing option, not a loss rate.",
+    "source": "https://nhb.gov.in/file/Cold%20Storage%20Warehouse%20Manual.pdf#page=22",
+    "competitor": "LEAP India offers equipment pooling and tracking.",
+    "competitorUrl": "https://www.leapindia.net/sites/default/files/2026-01/Sustainability-CommunicationPlaybook.pdf#page=14",
+    "wedge": "A route ledger for owner-operated crates without scanning or pooling.",
+    "channel": "Count returns on two routes in one produce market.",
+    "price": 2499,
+    "pilotAccounts": 5,
+    "targetAccounts": 401,
+    "fields": [
+      [
+        "name",
+        "Outlet and route",
+        "text"
+      ],
+      [
+        "value1",
+        "Crate type",
+        "text"
+      ],
+      [
+        "value2",
+        "Deposit on record ₹",
+        "number"
+      ],
+      [
+        "value3",
+        "Crates still out",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Issued|Pickup scheduled|Partial return|Returned"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Demo Produce Mart / N1",
+        "value1": "Blue stackable",
+        "value2": 1800.0,
+        "value3": 18.0,
+        "date": "2026-12-02",
+        "status": "Partial return"
+      },
+      {
+        "name": "Demo Fresh Depot / E3",
+        "value1": "Green vented",
+        "value2": 3200.0,
+        "value3": 32.0,
+        "date": "2026-12-20",
+        "status": "Pickup scheduled"
+      }
+    ],
+    "workflow": {
+      "type": "balance",
+      "key": "value3",
+      "threshold": 0,
+      "label": "Outlets with crates outstanding",
+      "terminal": []
+    }
+  },
+  {
+    "id": "38",
+    "name": "HireMeter",
+    "slug": "hiremeter",
+    "category": "Commerce",
+    "buyer": "Small construction equipment rental yards",
+    "pitch": "Catch disputed meter hours before preparing a bill.",
+    "evidence": "ICEMA publishes equipment sales by segment, which do not measure rental subscription demand.",
+    "source": "https://www.i-cema.in/icema-data-reports/",
+    "competitor": "iStudio’s Cornerstone offers construction equipment rental software.",
+    "competitorUrl": "https://www.istudiotech.in/cornerstone-ai-construction-erp/construction-equipment-rental-software/",
+    "wedge": "Focus on meter sign-off without GPS or accounting migration.",
+    "channel": "Run a weekly signed-hours audit with a local rental yard.",
+    "price": 3999,
+    "pilotAccounts": 5,
+    "targetAccounts": 251,
+    "fields": [
+      [
+        "name",
+        "Machine and site",
+        "text"
+      ],
+      [
+        "value1",
+        "Meter span",
+        "text"
+      ],
+      [
+        "value2",
+        "Approval blocker",
+        "text"
+      ],
+      [
+        "value3",
+        "Unapproved hours",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "In use|Awaiting sign-off|Disputed hours|Approved|Billed"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Demo excavator EX-12",
+        "value1": "1012 to 1024 h",
+        "value2": "Shift note disagrees",
+        "value3": 4.0,
+        "date": "2026-12-02",
+        "status": "Disputed hours"
+      },
+      {
+        "name": "Demo compactor RC-03",
+        "value1": "773 to 782 h",
+        "value2": "Sign-off not received",
+        "value3": 9.0,
+        "date": "2026-12-20",
+        "status": "Awaiting sign-off"
+      }
+    ],
+    "workflow": {
+      "type": "balance",
+      "key": "value3",
+      "threshold": 0,
+      "label": "Tickets with hours pending",
+      "terminal": [
+        "Approved",
+        "Billed"
+      ]
+    }
+  },
+  {
+    "id": "39",
+    "name": "AV Kit Return",
+    "slug": "av-kit-return",
+    "category": "Commerce",
+    "buyer": "Small AV rental vendors",
+    "pitch": "Close a rental kit only after counting components and noting damage.",
+    "evidence": "IEIA’s B2B directory lists AV suppliers and offers a prospecting channel, not proof of unmet demand.",
+    "source": "https://b2bmarketplace.ieia.in/",
+    "competitor": "Rentman provides AV rental operations software.",
+    "competitorUrl": "https://rentman.io/industries/av-rental-and-production",
+    "wedge": "A packing and return-reconciliation add-on without quoting or bookings.",
+    "channel": "Test one busy event weekend and compare pieces missing on Monday.",
+    "price": 2999,
+    "pilotAccounts": 5,
+    "targetAccounts": 334,
+    "fields": [
+      [
+        "name",
+        "Event and kit",
+        "text"
+      ],
+      [
+        "value1",
+        "Manifest",
+        "text"
+      ],
+      [
+        "value2",
+        "Condition or damage",
+        "text"
+      ],
+      [
+        "value3",
+        "Missing units",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Packed|Out|Inspect return|Short or damaged|Reconciled"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Demo Expo A / Sound Kit",
+        "value1": "CASE-S07",
+        "value2": "Two cables missing",
+        "value3": 2.0,
+        "date": "2026-12-02",
+        "status": "Short or damaged"
+      },
+      {
+        "name": "Demo Event B / Lighting",
+        "value1": "CASE-L12",
+        "value2": "Not returned yet",
+        "value3": 0.0,
+        "date": "2026-12-20",
+        "status": "Out"
+      }
+    ],
+    "workflow": {
+      "type": "balance",
+      "key": "value3",
+      "threshold": 0,
+      "label": "Kits with missing pieces",
+      "terminal": []
+    }
+  },
+  {
+    "id": "40",
+    "name": "COD Gap Desk",
+    "slug": "cod-gap-desk",
+    "category": "Commerce",
+    "buyer": "D2C merchants using several couriers",
+    "pitch": "Separate short or late COD settlements from matched payouts.",
+    "evidence": "Shiprocket documents downloadable COD remittance reports. This confirms a workflow, not a willingness to pay.",
+    "source": "https://support.shiprocket.in/support/solutions/articles/152000000846-how-do-i-determine-which-report-to-schedule-",
+    "competitor": "EasyEcom offers marketplace and COD reconciliation.",
+    "competitorUrl": "https://www.easyecom.io/resources/blog/payment-reconciliation-software-india",
+    "wedge": "Manually reconcile only exceptions, without connecting bank accounts.",
+    "channel": "Run a one-week gap review with local D2C finance operators.",
+    "price": 4499,
+    "pilotAccounts": 5,
+    "targetAccounts": 223,
+    "fields": [
+      [
+        "name",
+        "Courier and AWB",
+        "text"
+      ],
+      [
+        "value1",
+        "Expected net payout ₹",
+        "number"
+      ],
+      [
+        "value2",
+        "Verified received ₹",
+        "number"
+      ],
+      [
+        "value3",
+        "Payout note",
+        "text"
+      ],
+      [
+        "value4",
+        "Disputed gap ₹",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Awaiting remittance|Short remitted|Under review|Matched"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Demo Courier A / AWB-110",
+        "value1": 6800.0,
+        "value2": 6420.0,
+        "value3": "Fee mismatch",
+        "value4": 380.0,
+        "date": "2026-12-02",
+        "status": "Short remitted"
+      },
+      {
+        "name": "Demo Courier B / AWB-119",
+        "value1": 2900.0,
+        "value2": 2900.0,
+        "value3": "Batch verified",
+        "value4": 0.0,
+        "date": "2026-12-20",
+        "status": "Matched"
+      }
+    ],
+    "workflow": {
+      "type": "balance",
+      "key": "value4",
+      "threshold": 0,
+      "label": "Settlements with an unpaid gap",
+      "terminal": [
+        "Matched"
+      ],
+      "derive": {
+        "subtract": [
+          "value1",
+          "value2"
+        ],
+        "absolute": false
+      }
+    }
+  }
+]

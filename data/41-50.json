@@ -1,0 +1,776 @@
+[
+  {
+    "id": "41",
+    "name": "Draw Rescue",
+    "slug": "draw-rescue",
+    "category": "Sports",
+    "buyer": "Recurring badminton organizers",
+    "pitch": "Handle withdrawal and waitlist exceptions without rebuilding your draw tool.",
+    "evidence": "PlayMatches publishes active city events. The listings show an organizer channel, not unmet demand.",
+    "source": "https://www.playmatches.com/ahmedabad",
+    "competitor": "PlayMatches provides an organizer product.",
+    "competitorUrl": "https://playmatches.com/organizer",
+    "wedge": "Keep registrations where they are. Test an exception desk and compare monthly with per-event pricing.",
+    "channel": "Start with a club operator and one upcoming tournament.",
+    "price": 2499,
+    "pilotAccounts": 3,
+    "targetAccounts": 401,
+    "fields": [
+      [
+        "name",
+        "Entry reference",
+        "text"
+      ],
+      [
+        "value1",
+        "Division",
+        "text"
+      ],
+      [
+        "value2",
+        "Exception",
+        "text"
+      ],
+      [
+        "value3",
+        "Fee in question ₹",
+        "number"
+      ],
+      [
+        "date",
+        "Action deadline",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "New|Offer sent|Refund noted|Closed"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "ENTRY-214",
+        "value1": "Open doubles",
+        "value2": "Withdrawal",
+        "value3": 700.0,
+        "date": "2026-12-02",
+        "status": "New"
+      },
+      {
+        "name": "ENTRY-257",
+        "value1": "Club singles",
+        "value2": "Waitlist offer",
+        "value3": 500.0,
+        "date": "2026-12-20",
+        "status": "Offer sent"
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Draw exceptions due",
+      "terminal": []
+    }
+  },
+  {
+    "id": "42",
+    "name": "Makeup Seat",
+    "slug": "makeup-seat",
+    "category": "Education",
+    "buyer": "Multi-location class and sports academies",
+    "pitch": "Track expiring make-up credits and spare seats without replacing attendance tools.",
+    "evidence": "Khelo India lists accredited academies, a prospecting proxy only.",
+    "source": "https://dashboard.kheloindia.gov.in/khelo-india-accredited-academies",
+    "competitor": "Classcard supports make-up sessions directly.",
+    "competitorUrl": "https://helpdesk.classcardapp.com/en/articles/18436408-how-make-up-sessions-work-set-up-enroll-grant-and-manage-make-ups",
+    "wedge": "Focus on cross-branch offers for academies that won't migrate their billing.",
+    "channel": "Compare a week's expiring credits against one academy's process.",
+    "price": 1499,
+    "pilotAccounts": 3,
+    "targetAccounts": 668,
+    "fields": [
+      [
+        "name",
+        "Credit reference",
+        "text"
+      ],
+      [
+        "value1",
+        "Original batch",
+        "text"
+      ],
+      [
+        "value2",
+        "Alternate session",
+        "text"
+      ],
+      [
+        "value3",
+        "Spare seats",
+        "number"
+      ],
+      [
+        "date",
+        "Credit expiry",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Credit issued|Seat offered|Redeemed|Expired"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "CREDIT-093",
+        "value1": "Weekend A",
+        "value2": "Tue 5pm Hall 2",
+        "value3": 2.0,
+        "date": "2026-12-02",
+        "status": "Credit issued"
+      },
+      {
+        "name": "CREDIT-102",
+        "value1": "Weekday B",
+        "value2": "Sat 9am Hall 1",
+        "value3": 1.0,
+        "date": "2026-12-20",
+        "status": "Seat offered"
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Credits reaching their deadline",
+      "terminal": [
+        "Redeemed",
+        "Expired"
+      ]
+    }
+  },
+  {
+    "id": "43",
+    "name": "KitCycle",
+    "slug": "kitcycle",
+    "category": "Education",
+    "buyer": "STEM school program suppliers",
+    "pitch": "Track checkout and parts to replace before the next lesson.",
+    "evidence": "The Ministry of Education’s Vidyanjali programme recognizes physical learning materials. It does not establish demand for checkout software.",
+    "source": "https://vidyanjali.education.gov.in/",
+    "competitor": "Libib Pro is a lending and inventory alternative.",
+    "competitorUrl": "https://www.libib.com/pricing",
+    "wedge": "Track the content of a kit and class-to-class turnaround, not just the kit barcode.",
+    "channel": "Offer a missing-parts audit through one hands-on STEM operator.",
+    "price": 2499,
+    "pilotAccounts": 3,
+    "targetAccounts": 401,
+    "fields": [
+      [
+        "name",
+        "Kit ID",
+        "text"
+      ],
+      [
+        "value1",
+        "Campus alias",
+        "text"
+      ],
+      [
+        "value2",
+        "Parts to replace",
+        "text"
+      ],
+      [
+        "value3",
+        "Missing components",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Ready|Checked out|Repack needed|Retired"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "KIT-028 Wind Lab",
+        "value1": "Juniper Campus",
+        "value2": "Axle clips",
+        "value3": 2.0,
+        "date": "2026-12-02",
+        "status": "Repack needed"
+      },
+      {
+        "name": "KIT-031 Optics Box",
+        "value1": "Maple Teaching Team",
+        "value2": "None",
+        "value3": 0.0,
+        "date": "2026-12-20",
+        "status": "Checked out"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "value3",
+      "threshold": 0,
+      "label": "Kits with missing components",
+      "terminal": []
+    }
+  },
+  {
+    "id": "44",
+    "name": "PlantProof",
+    "slug": "plantproof",
+    "category": "Housing & Environment",
+    "buyer": "Apartment sewage-treatment plant operating contractors",
+    "pitch": "Make unresolved handovers visible in an operator’s dated record.",
+    "evidence": "CPCB’s inventory documents Indian treatment infrastructure, not demand for an apartment operator tool.",
+    "source": "https://cpcb.nic.in/openpdffile.php?id=UmVwb3J0RmlsZXMvMTIyOF8xNjE1MTk2MzIyX21lZGlhcGhvdG85NTY0LnBkZg%3D%3D#page=12",
+    "competitor": "eLogger serves water and waste workflows.",
+    "competitorUrl": "https://www.elogger.com/industries/water-waste/",
+    "wedge": "Manual evidence across sites, without sensors, equipment control or compliance sign-off.",
+    "channel": "Show a fictional monthly packet to apartment O&M contractors.",
+    "price": 4999,
+    "pilotAccounts": 3,
+    "targetAccounts": 201,
+    "fields": [
+      [
+        "name",
+        "Plant code",
+        "text"
+      ],
+      [
+        "value1",
+        "Shift",
+        "text"
+      ],
+      [
+        "value2",
+        "Observation or handover",
+        "text"
+      ],
+      [
+        "value3",
+        "Open observations",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Round due|Recorded|Follow-up|Closed"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Cedar Heights / STP-02",
+        "value1": "Morning",
+        "value2": "Attach prior shift note",
+        "value3": 2.0,
+        "date": "2026-12-02",
+        "status": "Follow-up"
+      },
+      {
+        "name": "Grove Towers / STP-01",
+        "value1": "Evening",
+        "value2": "Log entered",
+        "value3": 0.0,
+        "date": "2026-12-20",
+        "status": "Recorded"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "value3",
+      "threshold": 0,
+      "label": "Rounds with unresolved observations",
+      "terminal": []
+    }
+  },
+  {
+    "id": "45",
+    "name": "ChargeResolve",
+    "slug": "chargeresolve",
+    "category": "Housing & Environment",
+    "buyer": "Mixed-brand EV charger installers",
+    "pitch": "Track outage handoffs without replacing charging-network tools.",
+    "evidence": "PIB documents charging infrastructure support under FAME-II and PM E-DRIVE. These programmes do not quantify charger outages.",
+    "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2225880&lang=1&reg=1",
+    "competitor": "Statiq provides enterprise charging software.",
+    "competitorUrl": "https://www.statiq.in/about-us",
+    "wedge": "Focus on host-to-vendor communication, with no charger control.",
+    "channel": "Demo with installers supporting several brands at workplaces.",
+    "price": 5999,
+    "pilotAccounts": 3,
+    "targetAccounts": 167,
+    "fields": [
+      [
+        "name",
+        "Charge-point and port",
+        "text"
+      ],
+      [
+        "value1",
+        "Host site",
+        "text"
+      ],
+      [
+        "value2",
+        "Incident",
+        "text"
+      ],
+      [
+        "value3",
+        "Ports affected",
+        "number"
+      ],
+      [
+        "date",
+        "Vendor callback due",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Reported|Referred|Visit booked|Restored"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "CP-340 / A",
+        "value1": "Fern Business Park",
+        "value2": "Offline reported",
+        "value3": 2.0,
+        "date": "2026-12-02",
+        "status": "Referred"
+      },
+      {
+        "name": "CP-218 / B",
+        "value1": "Horizon Parking",
+        "value2": "Failed session",
+        "value3": 1.0,
+        "date": "2026-12-20",
+        "status": "Visit booked"
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Vendor callbacks due",
+      "terminal": [
+        "Restored"
+      ]
+    },
+    "feedback": "Two recent India Play Store reviews for Statiq describe charging sessions failing to start. These are driver-side reports, not evidence that site hosts will buy this desk.",
+    "feedbackUrl": "https://play.google.com/store/apps/details?hl=en_IN&id=com.statiq"
+  },
+  {
+    "id": "46",
+    "name": "Canteen Cover",
+    "slug": "canteen-cover",
+    "category": "Food Operations",
+    "buyer": "Institutional canteen contractors",
+    "pitch": "Compare planned meals, served meals and leftovers by shift.",
+    "evidence": "FSSAI Eat Right Campus includes canteens and discusses food-waste practices. No savings claim is implied.",
+    "source": "https://infotrain.fssai.gov.in/EatRightChallenge3/activities",
+    "competitor": "SmartQ offers corporate cafeteria management.",
+    "competitorUrl": "https://www.thesmartq.com/corporate",
+    "wedge": "An end-of-service count without POS integration.",
+    "channel": "Compare seven lunch shifts with one campus caterer before pitching sister sites.",
+    "price": 3499,
+    "pilotAccounts": 3,
+    "targetAccounts": 286,
+    "fields": [
+      [
+        "name",
+        "Service run",
+        "text"
+      ],
+      [
+        "value1",
+        "Planned meals",
+        "number"
+      ],
+      [
+        "value2",
+        "Meals served",
+        "number"
+      ],
+      [
+        "value3",
+        "Unsold portions",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Planned|Count pending|Logged|Reviewed"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Willow Campus / Lunch",
+        "value1": 180.0,
+        "value2": 151.0,
+        "value3": 29.0,
+        "date": "2026-12-02",
+        "status": "Logged"
+      },
+      {
+        "name": "Harbour Annex / Dinner",
+        "value1": 65.0,
+        "value2": 59.0,
+        "value3": 6.0,
+        "date": "2026-12-20",
+        "status": "Reviewed"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "value3",
+      "threshold": 15,
+      "label": "Shifts with more than 15 unsold portions",
+      "terminal": [],
+      "derive": {
+        "subtract": [
+          "value1",
+          "value2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "47",
+    "name": "Bale Ledger",
+    "slug": "bale-ledger",
+    "category": "Housing & Environment",
+    "buyer": "Independent dry-waste sorters",
+    "pitch": "Make input and output weights easier to reconcile by batch.",
+    "evidence": "Swachh Bharat Mission–Urban outlines material recovery operations, not the number of buyers available.",
+    "source": "https://sbmurban.org/storage/app/media/pdf/SBM%20Advisory%20on%20MRF%20for%20MSW.pdf",
+    "competitor": "Recykal has a sorting-centre app.",
+    "competitorUrl": "https://play.google.com/store/apps/details?hl=en_IN&id=com.rapidue.recykalcentre",
+    "wedge": "A basic manual weight ledger, no marketplace or weighbridge integration.",
+    "channel": "Trial one location with an aggregator owner.",
+    "price": 4499,
+    "pilotAccounts": 3,
+    "targetAccounts": 223,
+    "fields": [
+      [
+        "name",
+        "Lot ID",
+        "text"
+      ],
+      [
+        "value1",
+        "Material",
+        "text"
+      ],
+      [
+        "value2",
+        "Input kg",
+        "number"
+      ],
+      [
+        "value3",
+        "Sorted kg",
+        "number"
+      ],
+      [
+        "value4",
+        "Residue kg",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Intake logged|Sorting|Reconciled|Dispatched"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "LOT-419 Cedar Run",
+        "value1": "Mixed dry recyclables",
+        "value2": 390.0,
+        "value3": 340.0,
+        "value4": 50.0,
+        "date": "2026-12-02",
+        "status": "Sorting"
+      },
+      {
+        "name": "LOT-425 North Run",
+        "value1": "Paper",
+        "value2": 240.0,
+        "value3": 232.0,
+        "value4": 8.0,
+        "date": "2026-12-20",
+        "status": "Reconciled"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "value4",
+      "threshold": 25,
+      "label": "Lots with over 25 kg residue",
+      "terminal": []
+    }
+  },
+  {
+    "id": "48",
+    "name": "Care Cover Desk",
+    "slug": "care-cover-desk",
+    "category": "Care Operations",
+    "buyer": "Non-clinical senior support agencies",
+    "pitch": "See which cover shifts are still open using assignment codes.",
+    "evidence": "NITI Aayog’s senior-care paper discusses home and community support and staffing. It does not size the scheduling market.",
+    "source": "https://www.niti.gov.in/whats-new/senior-care-reforms-india-reimagining-senior-care-paradigm",
+    "competitor": "ShiftCare offers scheduling and time tracking.",
+    "competitorUrl": "https://shiftcare.com/us/time-and-attendance",
+    "wedge": "A simple cover board with no patient, address, location or clinical data.",
+    "channel": "Test a dummy coverage drill with a home-support operator.",
+    "price": 3999,
+    "pilotAccounts": 3,
+    "targetAccounts": 251,
+    "fields": [
+      [
+        "name",
+        "Assignment code",
+        "text"
+      ],
+      [
+        "value1",
+        "Relief role",
+        "text"
+      ],
+      [
+        "value2",
+        "Shift block",
+        "text"
+      ],
+      [
+        "value3",
+        "Uncovered hours",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Needs cover|Offer made|Accepted|Closed"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "OPS-609",
+        "value1": "Companion",
+        "value2": "AM",
+        "value3": 3.0,
+        "date": "2026-12-02",
+        "status": "Needs cover"
+      },
+      {
+        "name": "OPS-611",
+        "value1": "Household support",
+        "value2": "PM",
+        "value3": 0.0,
+        "date": "2026-12-20",
+        "status": "Accepted"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "value3",
+      "threshold": 0,
+      "label": "Assignments with hours uncovered",
+      "terminal": []
+    }
+  },
+  {
+    "id": "49",
+    "name": "Turnover Key",
+    "slug": "turnover-key",
+    "category": "Housing & Environment",
+    "buyer": "Multi-property PG operators",
+    "pitch": "Track rooms not ready to relet using unit codes only.",
+    "evidence": "Mygate documents a move-out workflow, validating an existing alternative rather than a unique market gap.",
+    "source": "https://help.mygate.in/articles/129781-how-can-i-raise-move-out-request-from-the-application",
+    "competitor": "Mygate has move-in and move-out management.",
+    "competitorUrl": "https://mygate.com/move-in-move-out/",
+    "wedge": "Keep room-reset issues separate from security and deposit decisions.",
+    "channel": "Compare turnaround days at month-end with one local operator.",
+    "price": 2999,
+    "pilotAccounts": 3,
+    "targetAccounts": 334,
+    "fields": [
+      [
+        "name",
+        "Unit code",
+        "text"
+      ],
+      [
+        "value1",
+        "Meter reading kWh",
+        "number"
+      ],
+      [
+        "value2",
+        "Keys counted",
+        "number"
+      ],
+      [
+        "value3",
+        "Reset issue",
+        "text"
+      ],
+      [
+        "date",
+        "Ready by",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Checkout due|Resetting|Inspection due|Ready"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Maple Annex / B-06",
+        "value1": 1462.0,
+        "value2": 1.0,
+        "value3": "Cleaning",
+        "date": "2026-12-02",
+        "status": "Resetting"
+      },
+      {
+        "name": "Juniper Court / C-11",
+        "value1": 1608.0,
+        "value2": 2.0,
+        "value3": "None",
+        "date": "2026-12-20",
+        "status": "Ready"
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Room turnaround deadlines",
+      "terminal": [
+        "Ready"
+      ]
+    }
+  },
+  {
+    "id": "50",
+    "name": "Cohort Packet",
+    "slug": "cohort-packet",
+    "category": "Education",
+    "buyer": "Training operators running sponsored cohorts",
+    "pitch": "Check what's missing before sending a sponsor packet.",
+    "evidence": "NSDC’s training partner manual shows multi-step operations. This demo does not replace mandatory portals.",
+    "source": "https://support.nsdcindia.org/portal/en/kb/articles/training-partner-user-manual-for-nsdc-academy-ssc-affiliated-and-other-schemes",
+    "competitor": "Eduzilla offers vocational training institute ERP software.",
+    "competitorUrl": "https://eduzilla.in/solutions/vocational-training-institutes-management-software",
+    "wedge": "Track cohort aggregates only without touching student-level records.",
+    "channel": "Show a dummy packet to a training partner during a reporting cycle.",
+    "price": 4999,
+    "pilotAccounts": 3,
+    "targetAccounts": 201,
+    "fields": [
+      [
+        "name",
+        "Cohort code",
+        "text"
+      ],
+      [
+        "value1",
+        "Training program",
+        "text"
+      ],
+      [
+        "value2",
+        "Next evidence required",
+        "text"
+      ],
+      [
+        "value3",
+        "Missing items",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Draft|Evidence pending|Ready for review|Accepted"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "COH-26-112",
+        "value1": "Industrial drafting",
+        "value2": "Anonymized completion totals",
+        "value3": 2.0,
+        "date": "2026-12-02",
+        "status": "Evidence pending"
+      },
+      {
+        "name": "COH-26-109",
+        "value1": "Retail operations",
+        "value2": "Aggregate review note ready",
+        "value3": 0.0,
+        "date": "2026-12-20",
+        "status": "Ready for review"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "value3",
+      "threshold": 0,
+      "label": "Cohorts with missing items",
+      "terminal": [
+        "Accepted"
+      ]
+    }
+  }
+]

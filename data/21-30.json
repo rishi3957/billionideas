@@ -1,0 +1,847 @@
+[
+  {
+    "id": "21",
+    "name": "Lift Proof Desk",
+    "slug": "lift-proof-desk",
+    "category": "Field Services",
+    "buyer": "Independent mixed-brand lift AMC contractors",
+    "pitch": "Track cross-brand lift service visits and society acknowledgements.",
+    "evidence": "Maharashtra’s lift act describes periodic inspection and maintenance paperwork. This demo does not certify safety.",
+    "source": "https://cdnbbsr.s3waas.gov.in/s36a4cbdaedcbda0fa8ddc7ea32073c475/uploads/2025/02/20250211337091299.pdf#page=10",
+    "competitor": "ServicePilot already sells lift AMC software in India.",
+    "competitorUrl": "https://servicepilot.in/industries/lift-and-elevator/",
+    "wedge": "Try a cross-brand service packet without replacing dispatch.",
+    "channel": "Show a fictional packet to elevator contractors in Pune or Thane.",
+    "price": 3999,
+    "pilotAccounts": 5,
+    "targetAccounts": 251,
+    "fields": [
+      [
+        "name",
+        "Building",
+        "text"
+      ],
+      [
+        "value1",
+        "Unit and brand",
+        "text"
+      ],
+      [
+        "value2",
+        "Job card",
+        "text"
+      ],
+      [
+        "value3",
+        "Service proof",
+        "text"
+      ],
+      [
+        "value4",
+        "Site acknowledgement",
+        "text"
+      ],
+      [
+        "date",
+        "Visit due",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Scheduled|Follow-up needed|Closed"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Willow Co-op",
+        "value1": "L-03 Brand A",
+        "value2": "JC-085",
+        "value3": "Job sheet in folder",
+        "value4": "Pending manager",
+        "date": "2026-12-02",
+        "status": "Follow-up needed"
+      },
+      {
+        "name": "Fern Square",
+        "value1": "L-01 Brand B",
+        "value2": "JC-086",
+        "value3": "Routine visit",
+        "value4": "Not yet requested",
+        "date": "2026-12-20",
+        "status": "Scheduled"
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Service visits due",
+      "terminal": []
+    }
+  },
+  {
+    "id": "22",
+    "name": "Fire Visit Packet",
+    "slug": "fire-visit-packet",
+    "category": "Field Services",
+    "buyer": "Fire equipment AMC vendors",
+    "pitch": "Track equipment sent out for service until it comes back signed for.",
+    "evidence": "Delhi Fire Service publishes certificate renewal procedures. They do not establish the same obligation for every property.",
+    "source": "https://dfs.delhi.gov.in/dfs/renewal-fire-safety-certificatefscnoc",
+    "competitor": "FESoft offers extinguisher inspection software.",
+    "competitorUrl": "https://fesoft.in/Services.aspx",
+    "wedge": "Concentrate on an item’s custody and return, not inspections or safety certification.",
+    "channel": "Demo one outbound-to-return job card to local AMC contractors.",
+    "price": 4999,
+    "pilotAccounts": 5,
+    "targetAccounts": 201,
+    "fields": [
+      [
+        "name",
+        "Property",
+        "text"
+      ],
+      [
+        "value1",
+        "Equipment tag",
+        "text"
+      ],
+      [
+        "value2",
+        "Dispatch document",
+        "text"
+      ],
+      [
+        "value3",
+        "Return receipt",
+        "text"
+      ],
+      [
+        "date",
+        "Promised return",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Awaiting pickup|With workshop|Returned"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Juniper Arcade",
+        "value1": "FE-27",
+        "value2": "DC-1064",
+        "value3": "Receipt pending",
+        "date": "2026-12-02",
+        "status": "With workshop"
+      },
+      {
+        "name": "Slate Offices",
+        "value1": "FE-11",
+        "value2": "DC-1061",
+        "value3": "Receipt SR-12",
+        "date": "2026-12-20",
+        "status": "Returned"
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Equipment return follow-ups",
+      "terminal": []
+    }
+  },
+  {
+    "id": "23",
+    "name": "Pest Proof Desk",
+    "slug": "pest-proof-desk",
+    "category": "Field Services",
+    "buyer": "Pest-control vendors serving food businesses",
+    "pitch": "Follow unresolved client actions after service visits.",
+    "evidence": "FSSAI’s food-business material includes pest-control records. It does not show contractor willingness to pay.",
+    "source": "https://www.fssai.gov.in/upload/advisories/2020/03/5e5cef15b7fefDirection_ReOperationalization_FSS_Licensing_Registration_02_03_2020.pdf#page=41",
+    "competitor": "ServicePilot has a dedicated India pest-control product.",
+    "competitorUrl": "https://servicepilot.in/industries/pest-control/",
+    "wedge": "Test a small client evidence packet instead of moving the vendor’s scheduling and billing.",
+    "channel": "Compare monthly reporting time with local bakery-service vendors.",
+    "price": 2999,
+    "pilotAccounts": 5,
+    "targetAccounts": 334,
+    "fields": [
+      [
+        "name",
+        "Client site",
+        "text"
+      ],
+      [
+        "value1",
+        "Observation point",
+        "text"
+      ],
+      [
+        "value2",
+        "Observation",
+        "text"
+      ],
+      [
+        "value3",
+        "Action owner role",
+        "text"
+      ],
+      [
+        "value4",
+        "Visit ref",
+        "text"
+      ],
+      [
+        "date",
+        "Follow-up due",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Action open|Awaiting client|Closed"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Cedar Kitchen",
+        "value1": "P-04",
+        "value2": "Door sweep gap reported",
+        "value3": "Facilities",
+        "value4": "V-209",
+        "date": "2026-12-02",
+        "status": "Awaiting client"
+      },
+      {
+        "name": "Dahlia Bakery",
+        "value1": "P-09",
+        "value2": "Repeat observation",
+        "value3": "Supervisor",
+        "value4": "V-215",
+        "date": "2026-12-20",
+        "status": "Action open"
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Pest follow-ups due",
+      "terminal": []
+    }
+  },
+  {
+    "id": "24",
+    "name": "Guard Billing Desk",
+    "slug": "guard-billing-desk",
+    "category": "Field Services",
+    "buyer": "Regional private-security agencies",
+    "pitch": "Resolve shift count disagreements before invoicing.",
+    "evidence": "India’s private-security legislation provides for agency registers. State-specific requirements vary.",
+    "source": "https://www.indiacode.nic.in/handle/123456789/2024?sam_handle=123456789%2F1362",
+    "competitor": "GuardsPro provides client reporting and operations tools.",
+    "competitorUrl": "https://www.guardspro.com/client-portal",
+    "wedge": "Reconcile deductions without GPS, biometrics, payroll or staff personal data.",
+    "channel": "Ask agencies about one anonymized client deduction.",
+    "price": 5999,
+    "pilotAccounts": 5,
+    "targetAccounts": 167,
+    "fields": [
+      [
+        "name",
+        "Client site",
+        "text"
+      ],
+      [
+        "value1",
+        "Roster ref",
+        "text"
+      ],
+      [
+        "value2",
+        "Contracted shifts",
+        "number"
+      ],
+      [
+        "value3",
+        "Approved shifts",
+        "number"
+      ],
+      [
+        "value4",
+        "Unresolved shifts",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Unreviewed|Client reviewing|Reconciled"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Pine Park",
+        "value1": "R-012",
+        "value2": 60.0,
+        "value3": 58.0,
+        "value4": 2.0,
+        "date": "2026-12-02",
+        "status": "Client reviewing"
+      },
+      {
+        "name": "Maple Logistics",
+        "value1": "R-013",
+        "value2": 30.0,
+        "value3": 30.0,
+        "value4": 0.0,
+        "date": "2026-12-20",
+        "status": "Reconciled"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "value4",
+      "threshold": 0,
+      "label": "Sites with unresolved shifts",
+      "terminal": [],
+      "derive": {
+        "subtract": [
+          "value2",
+          "value3"
+        ],
+        "absolute": false
+      }
+    }
+  },
+  {
+    "id": "25",
+    "name": "Linen Reconcile",
+    "slug": "linen-reconcile",
+    "category": "Field Services",
+    "buyer": "Commercial laundries serving facilities",
+    "pitch": "Match acknowledged clean returns to original linen counts.",
+    "evidence": "An AIIMS Patna laundry tender calls for digital bag-level records and receiver signatures. This demo does not meet its tender requirements.",
+    "source": "https://api.aiimspatna.edu.in/advertisement/LaundrytenderGeM-GEM2026B8206412-03112026.pdf#page=27",
+    "competitor": "LinenTech offers detailed commercial laundry tracking.",
+    "competitorUrl": "https://www.linentech.net/linen-tracking-software",
+    "wedge": "Manual return reconciliation for operators who do not want RFID or machine integration.",
+    "channel": "Pilot one route and measure missing pieces resolved within a week.",
+    "price": 3999,
+    "pilotAccounts": 5,
+    "targetAccounts": 251,
+    "fields": [
+      [
+        "name",
+        "Facility route",
+        "text"
+      ],
+      [
+        "value1",
+        "Bag ref",
+        "text"
+      ],
+      [
+        "value2",
+        "Item class",
+        "text"
+      ],
+      [
+        "value3",
+        "Pieces sent",
+        "number"
+      ],
+      [
+        "value4",
+        "Pieces returned",
+        "number"
+      ],
+      [
+        "value5",
+        "Items unmatched",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "In laundry|Count disputed|Reconciled"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Spruce Route",
+        "value1": "BG-118",
+        "value2": "Sheets",
+        "value3": 40.0,
+        "value4": 36.0,
+        "value5": 4.0,
+        "date": "2026-12-02",
+        "status": "Count disputed"
+      },
+      {
+        "name": "Acacia Route",
+        "value1": "BG-119",
+        "value2": "Gowns",
+        "value3": 25.0,
+        "value4": 25.0,
+        "value5": 0.0,
+        "date": "2026-12-20",
+        "status": "Reconciled"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "value5",
+      "threshold": 0,
+      "label": "Batches with unmatched pieces",
+      "terminal": [],
+      "derive": {
+        "subtract": [
+          "value3",
+          "value4"
+        ],
+        "absolute": false
+      }
+    }
+  },
+  {
+    "id": "26",
+    "name": "Fleet Gate Check",
+    "slug": "fleet-gate-check",
+    "category": "Field Services",
+    "buyer": "Small commercial vehicle fleets",
+    "pitch": "Spot upcoming document renewals before assigning a vehicle.",
+    "evidence": "Parivahan publishes a fitness-renewal workflow. This demo does not check eligibility or government records.",
+    "source": "https://www.staging.parivahan.gov.in/vahaneservice/usermanual/selectedservice/renewelOfFitness/",
+    "competitor": "Bilty offers a truck document-expiry feature in India.",
+    "competitorUrl": "https://getbilty.in/features/truck-document-expiry",
+    "wedge": "Test a stand-alone document queue without telemetry and receipts.",
+    "channel": "Find local workshops serving 10–40 vehicle fleets.",
+    "price": 2499,
+    "pilotAccounts": 5,
+    "targetAccounts": 401,
+    "fields": [
+      [
+        "name",
+        "Vehicle alias",
+        "text"
+      ],
+      [
+        "value1",
+        "Document type",
+        "text"
+      ],
+      [
+        "value2",
+        "Route",
+        "text"
+      ],
+      [
+        "value3",
+        "Booking ref",
+        "text"
+      ],
+      [
+        "date",
+        "Renewal deadline",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Renewal not started|Booking pending|Renewed"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Truck DEMO-07",
+        "value1": "Fitness",
+        "value2": "West shift",
+        "value3": "Pending",
+        "date": "2026-12-02",
+        "status": "Booking pending"
+      },
+      {
+        "name": "Van DEMO-12",
+        "value1": "Insurance",
+        "value2": "East shift",
+        "value3": "Not booked",
+        "date": "2026-12-20",
+        "status": "Renewal not started"
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Document reviews due",
+      "terminal": [
+        "Renewed"
+      ]
+    }
+  },
+  {
+    "id": "27",
+    "name": "Cold Chain Claim Desk",
+    "slug": "cold-chain-claim-desk",
+    "category": "Field Services",
+    "buyer": "Small food reefer operators",
+    "pitch": "Assemble missing claim evidence without replacing data loggers.",
+    "evidence": "MoFPI’s scheme includes reefer vehicles and storage, identifying operating infrastructure rather than claims volume.",
+    "source": "https://www.mofpi.gov.in/en/Schemes/about-cold-chain",
+    "competitor": "Sensitech offers cold-chain visibility and monitoring.",
+    "competitorUrl": "https://www.sensitech.com/en/solutions/cold-chain/",
+    "wedge": "Keep a case evidence checklist, not a logger or food-safety decision tool.",
+    "channel": "Show a sample packet to operators with existing loggers.",
+    "price": 5999,
+    "pilotAccounts": 5,
+    "targetAccounts": 167,
+    "fields": [
+      [
+        "name",
+        "Shipment alias",
+        "text"
+      ],
+      [
+        "value1",
+        "Trip ref",
+        "text"
+      ],
+      [
+        "value2",
+        "Logger evidence",
+        "text"
+      ],
+      [
+        "value3",
+        "Disputed value ₹",
+        "number"
+      ],
+      [
+        "date",
+        "Evidence due",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Evidence missing|Under review|Settled"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Meadow Foods",
+        "value1": "TR-580",
+        "value2": "LG-52 export pending",
+        "value3": 18000.0,
+        "date": "2026-12-02",
+        "status": "Evidence missing"
+      },
+      {
+        "name": "Alpine Provisions",
+        "value1": "TR-584",
+        "value2": "LG-54 reference",
+        "value3": 9200.0,
+        "date": "2026-12-20",
+        "status": "Under review"
+      }
+    ],
+    "workflow": {
+      "type": "due",
+      "key": "date",
+      "threshold": 0,
+      "label": "Evidence reviews due",
+      "terminal": []
+    }
+  },
+  {
+    "id": "28",
+    "name": "Kitchen Shift Log",
+    "slug": "kitchen-shift-log",
+    "category": "Field Services",
+    "buyer": "Multi-kitchen catering operators",
+    "pitch": "Find shift handovers with missed manager acknowledgements.",
+    "evidence": "FSSAI’s hygiene rating material shows recurring checklist work. No thresholds or health certification are supplied.",
+    "source": "https://hygiene.fssai.gov.in/auditDetails.php?mid=3",
+    "competitor": "FoodDocs offers digital monitoring checklists.",
+    "competitorUrl": "https://www.fooddocs.com/digital-food-safety",
+    "wedge": "Focus on managers’ own SOP check references and follow-ups.",
+    "channel": "Compare missed checks across two branches of one caterer.",
+    "price": 2999,
+    "pilotAccounts": 5,
+    "targetAccounts": 334,
+    "fields": [
+      [
+        "name",
+        "Kitchen",
+        "text"
+      ],
+      [
+        "value1",
+        "Shift",
+        "text"
+      ],
+      [
+        "value2",
+        "Site SOP reference",
+        "text"
+      ],
+      [
+        "value3",
+        "Handover note",
+        "text"
+      ],
+      [
+        "value4",
+        "Unresolved checks",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Planned|Flagged for review|Reviewed"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Clover Canteen",
+        "value1": "Opening",
+        "value2": "SOP-07",
+        "value3": "Missing manager acknowledgement",
+        "value4": 2.0,
+        "date": "2026-12-02",
+        "status": "Flagged for review"
+      },
+      {
+        "name": "Willow Cafe",
+        "value1": "Closing",
+        "value2": "SOP-11",
+        "value3": "Shift review entered",
+        "value4": 0.0,
+        "date": "2026-12-20",
+        "status": "Reviewed"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "value4",
+      "threshold": 0,
+      "label": "Shifts with missing acknowledgements",
+      "terminal": [
+        "Reviewed"
+      ]
+    }
+  },
+  {
+    "id": "29",
+    "name": "Used Oil Ledger",
+    "slug": "used-oil-ledger",
+    "category": "Field Services",
+    "buyer": "Registered used-oil collection agents",
+    "pitch": "Match pickup weights and receipt references before closing a dispatch.",
+    "evidence": "CPCB’s collection guidelines describe quantity records. This does not establish market share or produce EPR credits.",
+    "source": "https://cpcb.nic.in/openpdffile.php?id=TGF0ZXN0RmlsZS80MzJfMTczNjQxNzAyNF9tZWRpYXBob3RvNTk5LnBkZg%3D%3D#page=6",
+    "competitor": "Recykal offers used-oil EPR fulfillment and reporting.",
+    "competitorUrl": "https://www.recykal.com/epr-used-oil",
+    "wedge": "Reconcile handoff paperwork only, without storage advice, payments or filings.",
+    "channel": "Time the matching of ten anonymized receipts for one registered collector.",
+    "price": 4999,
+    "pilotAccounts": 5,
+    "targetAccounts": 201,
+    "fields": [
+      [
+        "name",
+        "Workshop alias",
+        "text"
+      ],
+      [
+        "value1",
+        "Dispatch ref",
+        "text"
+      ],
+      [
+        "value2",
+        "Pickup weight kg",
+        "number"
+      ],
+      [
+        "value3",
+        "Receipt weight kg",
+        "number"
+      ],
+      [
+        "value4",
+        "Unmatched kg",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Pickup logged|Receipt pending|Reconciled"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Aster Depot",
+        "value1": "P-308",
+        "value2": 500.0,
+        "value3": 490.0,
+        "value4": 10.0,
+        "date": "2026-12-02",
+        "status": "Receipt pending"
+      },
+      {
+        "name": "Bay Garage",
+        "value1": "P-309",
+        "value2": 220.0,
+        "value3": 220.0,
+        "value4": 0.0,
+        "date": "2026-12-20",
+        "status": "Reconciled"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "value4",
+      "threshold": 0,
+      "label": "Manifests with weight mismatch",
+      "terminal": [],
+      "derive": {
+        "subtract": [
+          "value2",
+          "value3"
+        ],
+        "absolute": true
+      }
+    }
+  },
+  {
+    "id": "30",
+    "name": "Cylinder Return Desk",
+    "slug": "cylinder-return-desk",
+    "category": "Field Services",
+    "buyer": "Licensed medical-gas distributors",
+    "pitch": "Reconcile reusable asset counts from courier paperwork.",
+    "evidence": "PESO publishes licensing information identifying an operator segment. This demo does not advise on handling or patient supply.",
+    "source": "https://www.peso.gov.in/en/gas-cylinder-rules-2016-form-ef-fill-cum-storage-licenses-having-gas-name-oxygen-medical-oxygen",
+    "competitor": "TrackAbout covers medical and specialty gas container tracking.",
+    "competitorUrl": "https://www.datacor.com/products/trackabout/industry-medical-specialty-gas",
+    "wedge": "Paper trail only, without patient data or hardware integration.",
+    "channel": "Compare a fictional route return ledger with a licensed distributor’s process.",
+    "price": 5999,
+    "pilotAccounts": 5,
+    "targetAccounts": 167,
+    "fields": [
+      [
+        "name",
+        "Facility alias",
+        "text"
+      ],
+      [
+        "value1",
+        "Dispatch ref",
+        "text"
+      ],
+      [
+        "value2",
+        "Asset references",
+        "text"
+      ],
+      [
+        "value3",
+        "Units dispatched",
+        "number"
+      ],
+      [
+        "value4",
+        "Units returned",
+        "number"
+      ],
+      [
+        "value5",
+        "Open units",
+        "number"
+      ],
+      [
+        "date",
+        "Review date",
+        "date"
+      ],
+      [
+        "status",
+        "Status",
+        "select",
+        "Delivered|Partial return|Reconciled"
+      ]
+    ],
+    "samples": [
+      {
+        "name": "Hazel Care",
+        "value1": "DC-720",
+        "value2": "DEMO-21 to DEMO-26",
+        "value3": 6.0,
+        "value4": 4.0,
+        "value5": 2.0,
+        "date": "2026-12-02",
+        "status": "Partial return"
+      },
+      {
+        "name": "Ashwood Clinic",
+        "value1": "DC-724",
+        "value2": "DEMO-41 to DEMO-44",
+        "value3": 4.0,
+        "value4": 4.0,
+        "value5": 0.0,
+        "date": "2026-12-20",
+        "status": "Reconciled"
+      }
+    ],
+    "workflow": {
+      "type": "exception",
+      "key": "value5",
+      "threshold": 0,
+      "label": "Batches with missing assets",
+      "terminal": [],
+      "derive": {
+        "subtract": [
+          "value3",
+          "value4"
+        ],
+        "absolute": false
+      }
+    }
+  }
+]
